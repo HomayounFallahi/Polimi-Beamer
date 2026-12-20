@@ -1,0 +1,181 @@
+% Beamer theme replicating the "Politecnico di Milano 1863" PowerPoint template
+% Page = 960 x 540 pt (same coordinate system as the PPTX, origin top-left)
+% Compile with XeLaTeX or LuaLaTeX if a custom font is chosen in main.tex
+\ProvidesPackage{beamerthemePolimi}
+
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\RequirePackage{graphicx}
+
+% ---------------------------------------------------------------- colours
+\definecolor{PolimiNavy}{RGB}{33,54,82}      % header / title block
+\definecolor{PolimiSlate}{RGB}{101,130,155}  % footer bar
+\definecolor{PolimiBlue}{RGB}{0,32,96}       % #002060 (bullets, "Thank you" title)
+
+% ---------------------------------------------------------------- fonts
+% (font choice is made in the FONT block of main.tex, not here)
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=white}
+\setbeamercolor{itemize item}{fg=PolimiNavy}
+\setbeamercolor{itemize subitem}{fg=PolimiNavy}
+\setbeamercolor{itemize subsubitem}{fg=PolimiNavy}
+\setbeamercolor{enumerate item}{fg=PolimiNavy}
+\setbeamercolor{enumerate subitem}{fg=PolimiNavy}
+
+\newcommand{\polimisize}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\renewcommand{\normalsize}{\polimisize{28}{30.2}}
+\setbeamerfont{normal text}{size=\polimisize{28}{30.2}}
+\setbeamerfont{itemize/enumerate body}{size=\polimisize{28}{30.2}}
+\setbeamerfont{itemize/enumerate subbody}{size=\polimisize{24}{25.9}}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\polimisize{20}{21.6}}
+
+% bullets: "•" like PowerPoint, 18 pt hanging indent
+% filled navy circles for bullets, centred on the x-height (level 1 larger, deeper levels smaller)
+\setbeamertemplate{itemize item}{\tikz[baseline=0pt]\fill[PolimiNavy] (0,0.5ex) circle (4.5bp);\hspace{5bp}}
+\setbeamertemplate{itemize subitem}{\tikz[baseline=0pt]\fill[PolimiNavy] (0,0.5ex) circle (3.6bp);\hspace{5bp}}
+\setbeamertemplate{itemize subsubitem}{\tikz[baseline=0pt]\fill[PolimiNavy] (0,0.5ex) circle (3bp);\hspace{5bp}}
+% numbered lists: navy numbers followed by a parenthesis, e.g. 1) 2) 3)
+\setbeamertemplate{enumerate item}{{\color{PolimiNavy}\insertenumlabel)}}
+\setbeamertemplate{enumerate subitem}{{\color{PolimiNavy}\insertenumlabel)}}
+\setlength{\leftmargini}{18bp}
+\setlength{\leftmarginii}{36bp}
+\setlength{\leftmarginiii}{54bp}
+\setlength{\labelsep}{4bp}
+\setbeamertemplate{navigation symbols}{}
+% block boxes (formulas, definitions, examples)
+\setbeamercolor{block title}{bg=PolimiNavy,fg=white}
+\setbeamercolor{block body}{bg=PolimiNavy!8,fg=black}
+\setbeamercolor{block title alerted}{bg=PolimiSlate,fg=white}
+\setbeamercolor{block body alerted}{bg=PolimiSlate!15,fg=black}
+\setbeamercolor{block title example}{bg=PolimiBlue,fg=white}
+\setbeamercolor{block body example}{bg=PolimiBlue!8,fg=black}
+\setbeamerfont{block title}{size=\polimisize{20}{24}}
+\setbeamerfont{block body}{size=\polimisize{22}{26}}
+
+% figure and table captions: "Figure 1: text" / "Table 1: text", numbered automatically
+\setbeamerfont{caption}{size=\polimisize{16}{19}}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=PolimiNavy}  % "Figure" / "Table" label in navy
+\setbeamercolor{caption}{fg=black}       % caption text stays black
+
+% items that are not yet shown are faded (transparent) instead of hidden
+\setbeamercovered{transparent=20}
+
+% table of contents (\tableofcontents): numbered entries in navy, 28 pt like the template
+\setbeamerfont{section in toc}{size=\polimisize{24}{28}}
+\setbeamercolor{section in toc}{fg=black}
+\setbeamertemplate{section in toc}{\inserttocsectionnumber)\ \inserttocsection\par}
+\setbeamertemplate{itemize/enumerate body begin}{\setlength{\itemsep}{8bp}\setlength{\parsep}{0bp}}
+\setbeamertemplate{itemize/enumerate subbody begin}{\setlength{\itemsep}{4bp}\setlength{\parsep}{0bp}}
+
+% ------------------------------------------------- frame geometry (PPTX pt)
+\setbeamersize{text margin left=60.6bp,text margin right=46.6bp}
+
+% ---------------------------------------------------------------- helpers
+% \polimipic{file}{x}{y}{w}{h}  : picture at absolute position (top-left origin)
+\newcommand{\polimipic}[5]{%
+  \node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(#2bp,-#3bp)$)
+    {\includegraphics[width=#4bp,height=#5bp]{#1}};}
+
+% \polimibox{x}{y}{w}{h}{valign}{halign}{content}: text placeholder (7.2/3.6 pt insets)
+\newcommand{\polimibox}[7]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner xsep=7.2bp,inner ysep=3.6bp,
+          minimum width=#3bp,minimum height=#4bp,text width=\dimexpr#3bp-14.4bp\relax,
+          align=#6,anchor=north west] at ($(current page.north west)+(#1bp,-#2bp)$)
+      {#7};
+  \end{tikzpicture}}
+
+% \polimiline{x}{y}{content}: single left-aligned line, no fixed width (avoids TeX stretching the spaces)
+\newcommand{\polimiline}[3]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner xsep=7.2bp,inner ysep=3.6bp] at ($(current page.north west)+(#1bp,-#2bp)$)
+      {\color{white}\polimisize{16}{19.2}#3};
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------------- layouts
+% (names follow the original PPTX: layout1 = title, layout2/4/5 = content, layout6 = thank you)
+\newcommand{\polimi@paintcontent}{%
+  \begin{scope}[opacity=0.35]
+    \polimipic{img/radial_crop.png}{0}{75.1}{285.2}{415.1}
+  \end{scope}
+  \polimipic{img/footer_bar.pdf}{0}{490.3}{960}{49.7}
+  \polimipic{img/header_bar.pdf}{0}{0}{960}{80.6}
+  \polimipic{img/logo_footer.pdf}{4.7}{493.5}{242.8}{43.4}}
+
+\newcommand{\polimi@bg@title}{%
+  \polimipic{img/title_block.pdf}{0}{117}{960}{424}
+  \begin{scope}[opacity=0.20]
+    \polimipic{img/building.png}{267.2}{89.1}{748.5}{478.8}
+  \end{scope}
+  \polimipic{img/logo_full.pdf}{12.9}{5.5}{353.8}{105.5}
+  \node[anchor=north west,inner xsep=7.2bp,inner ysep=3.6bp,text width=275.9bp,
+        align=center,text=white,font=\polimisize{12}{14.4}]
+    at ($(current page.north west)+(334.8bp,-498.6bp)$)
+    {Scuola di Ingegneria Industriale e dell'Informazione\\[3.7pt]
+     {\polimisize{16}{19.2}Laurea Triennale -- Ingegneria Chimica}};}
+
+\newcommand{\polimi@bg@content}{\polimi@paintcontent}
+
+\newcommand{\polimi@bg@thanks}{%
+  \begin{scope}[opacity=0.20]
+    \polimipic{img/building.png}{267.2}{43.3}{748.5}{478.8}
+  \end{scope}
+  \polimi@paintcontent}
+
+\newcommand{\polimi@layout}{content}
+% \polimilayout{title|content|thanks}: call at the start of a frame
+\newcommand{\polimilayout}[1]{\gdef\polimi@layout{#1}}
+
+\setbeamertemplate{background canvas}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \csname polimi@bg@\polimi@layout\endcsname
+  \end{tikzpicture}}
+
+% slide number "n/N" (bottom right, bold 16 pt white)
+% total number of slides, automatic (needs two compiler runs)
+\newcommand{\polimitotal}{\inserttotalframenumber} % counts frames, not overlay steps
+\newcommand{\polimi@slidenumber}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner xsep=7.2bp,inner ysep=3.6bp,text=white,
+          minimum height=28.8bp,font=\bfseries\polimisize{16}{19.2}]
+      at ($(current page.north west)+(943.3bp,-500.8bp)$)
+      {\insertframenumber/\polimitotal};
+  \end{tikzpicture}}
+
+\def\polimi@istitle{title}
+\setbeamertemplate{background}{%
+  \ifx\polimi@layout\polimi@istitle\else\polimi@slidenumber\fi}
+
+% title (white, bold italic 28 pt) in the dark header
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % vertically centred on the header band, so every title sits on the same line
+    \node[anchor=west,inner xsep=7.2bp,text=white,
+          font=\bfseries\polimisize{28}{30.2}]
+      at ($(current page.north west)+(8.3bp,-28.5bp)$) {\insertframetitle};
+  \end{tikzpicture}\par}
+
+% body area: 104.3 pt from top to 466.6 pt (+3.6 pt inset)
+\setbeamertemplate{headline}{\leavevmode\vbox to 107.9bp{\vss}}
+\setbeamertemplate{footline}{\leavevmode\vbox to 73.4bp{\vss}}
+
+% -------------------------------------------- title-slide placeholders
+% \polimititle{...}, \polimirelatore{...}, \polimicorelatore{...},
+% \polimicandidato{...}, \polimianno{...}
+\newcommand{\polimititle}[1]{\polimibox{66}{149.4}{828}{104.4}{c}{center}%
+  {\color{white}\bfseries\polimisize{44}{47.5}\strut #1}}
+\newcommand{\polimirelatore}[1]{\polimiline{40.7}{283.7}{#1}}
+\newcommand{\polimicorelatore}[1]{\polimiline{40.7}{320.9}{#1}}
+\newcommand{\polimicandidato}[1]{\polimiline{40.7}{386.7}{#1}}
+\newcommand{\polimianno}[1]{\polimiline{40.7}{423.9}{#1}}
+
+% "Thank you" slide placeholders (layout 6)
+\newcommand{\polimithanks}[1]{\polimibox{60.6}{87.7}{852.8}{182.3}{c}{center}%
+  {\color{PolimiNavy}\bfseries\polimisize{44}{47.5} #1}}
+\newcommand{\polimiquote}[1]{\polimibox{60.6}{282.7}{852.8}{182.2}{t}{center}%
+  {\itshape\polimisize{16}{19}\selectfont #1}}
+
+\endinput
