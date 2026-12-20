@@ -1,0 +1,424 @@
+% =====================================================================
+%  Politecnico di Milano 1863 -- Beamer template (ready to use)
+%  Compile:  xelatex main.tex   (run it TWICE: the table of contents
+%            and the "n/N" total need the second run)
+% =====================================================================
+\documentclass[aspectratio=169,t]{beamer}
+\geometry{papersize={960bp,540bp}}
+\usetheme{Polimi}
+
+% ---------------------------------------------------------------------
+%  PACKAGES
+% ---------------------------------------------------------------------
+\usepackage{amsmath,amssymb}          % formulas
+\usepackage{booktabs}                 % tables
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------------------------------------------------------------------
+%  FONT -- Times Roman is the active font.
+%  To switch, COMMENT OUT the active option (Option 1) and UNCOMMENT
+%  the one you want (remove the leading %). Only one option at a time.
+%  Options 1-4 need XeLaTeX or LuaLaTeX. Option 5 works with any engine.
+% ---------------------------------------------------------------------
+% Option 1 (ACTIVE): Times Roman (TeX Gyre Termes, a free Times clone)
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\renewcommand{\familydefault}{\rmdefault}
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+
+% Option 2: Carlito (free look-alike of Calibri, the font of the PowerPoint)
+% \usepackage{fontspec}
+% \setmainfont{Carlito}
+% \setsansfont{Carlito}
+% \renewcommand{\familydefault}{\sfdefault}
+% \usefonttheme{professionalfonts}
+
+% Option 3: Calibri (only if Calibri is installed on your computer)
+% \usepackage{fontspec}
+% \setmainfont{Calibri}
+% \setsansfont{Calibri}
+% \renewcommand{\familydefault}{\sfdefault}
+% \usefonttheme{professionalfonts}
+
+% Option 4: Arial (only if Arial is installed on your computer)
+% \usepackage{fontspec}
+% \setmainfont{Arial}
+% \setsansfont{Arial}
+% \renewcommand{\familydefault}{\sfdefault}
+% \usefonttheme{professionalfonts}
+
+% Option 5: Beamer's default font -- keep Option 1 commented out, nothing else to do.
+
+% =====================================================================
+%  EDITABLE TEXT -- change these to fit your presentation
+% =====================================================================
+
+% ---- cover page (blue area and left-hand fields) ----
+\newcommand{\CoverTitle}{Title of the Thesis}
+\newcommand{\CoverRelatore}{Relatore: Prof. Name Surname}
+\newcommand{\CoverCoRelatore}{Co-Relatore: Prof. Name Surname}
+\newcommand{\CoverCandidato}{Candidato: Student Name}
+\newcommand{\CoverAnno}{Anno Accademico 2026/2027}
+
+% ---- slide titles ----
+\newcommand{\TitleTOC}{Table of Contents}
+\newcommand{\TitleRefs}{References}
+\newcommand{\TitleThanks}{Thank You for Your Attention!}
+\newcommand{\QuoteThanks}{``The beauty of a robust model lies in its ability to simplify the complex without losing the essence of the truth.''}
+
+% =====================================================================
+
+\begin{document}
+
+% ---- Cover ---------------------------------------------------------------
+\begin{frame}[plain]
+  \polimilayout{title}
+  \polimititle{\CoverTitle}
+  \polimirelatore{\CoverRelatore}
+  \polimicorelatore{\CoverCoRelatore}
+  \polimicandidato{\CoverCandidato}
+  \polimianno{\CoverAnno}
+\end{frame}
+
+% ---- Table of contents (built from the \section commands) ---------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{\TitleTOC}
+  % Two columns so that up to 6 sections fit. If you add or remove sections,
+  % change the ranges: left = sections 1-3, right = sections 4-6.
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \tableofcontents[sections={1-3},hideallsubsections]
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \tableofcontents[sections={4-6},hideallsubsections]
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+
+% ---- Two columns: text + image -------------------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Introduction}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}
+        \item<1-> Context and motivation of the work
+        \item<2-> Open question that the thesis answers
+        \item<3-> Scope and assumptions
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{figure}
+        \includegraphics[width=\textwidth]{img/placeholder_a.png}
+        \caption{Image placeholder}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Text Layouts}
+% =====================================================================
+
+% ---- One column of text, with paragraphs and overlays -------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{One-Column Text}
+  Ordinary running text fills the full width of the slide. Keep paragraphs
+  short, so that the audience can read them in the time the slide is shown.
+
+  \vspace{1em}
+  \onslide<2->{
+    \textbf{Key idea:} state the main point first, then support it with
+    evidence on the next slide.
+  }
+\end{frame}
+
+% ---- Two columns of text --------------------------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Two-Column Text}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Left column}\\[0.4em]
+      Use the left column for the problem, the method or the hypothesis.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{Right column}\\[0.4em]
+      Use the right column for the result, the comparison or the conclusion.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- Lists: numbered, unnumbered and bullets -----------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Lists}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Numbered list}
+      \begin{enumerate}
+        \item First step
+        \item Second step
+        \item Third step
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{Bullet points}
+      \begin{itemize}
+        \item Main point
+        \begin{itemize}
+          \item Sub-point
+        \end{itemize}
+        \item Another main point
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- One column of image -------------------------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{One-Column Image}
+  \begin{figure}
+    \centering
+    \includegraphics[height=290bp]{img/placeholder_a.png}
+    \caption{Single image, centred, with a numbered caption}
+  \end{figure}
+\end{frame}
+
+% ---- Two columns of images -------------------------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Two-Column Images}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{figure}
+        \includegraphics[width=\textwidth]{img/placeholder_a.png}
+        \caption{Case A}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{figure}
+        \includegraphics[width=\textwidth]{img/placeholder_b.png}
+        \caption{Case B}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Figures and Tables}
+% =====================================================================
+
+% ---- Figure with a caption and a note ------------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Figure with Notes}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.36\textwidth}
+      \begin{itemize}
+        \item<1-> Read the curves from left to right
+        \item<2-> Case B reaches equilibrium later
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \begin{figure}
+        \centering
+        \begin{tikzpicture}
+          \begin{axis}[
+              width=\linewidth, height=185bp,
+              xlabel={Time $t$ [min]}, ylabel={Conversion $X$ [--]},
+              xmin=0, xmax=60, ymin=0, ymax=1,
+              legend pos=south east,
+              tick label style={font=\polimisize{13}{16}},
+              label style={font=\polimisize{15}{18}},
+              legend style={font=\polimisize{13}{16}, draw=none},
+              grid=major, grid style={dotted, gray!40}]
+            \addplot[very thick, PolimiNavy, smooth, domain=0:60, samples=60]
+              {1 - exp(-0.08*x)};
+            \addplot[very thick, dashed, gray!70, smooth, domain=0:60, samples=60]
+              {1 - exp(-0.05*x)};
+            \legend{Case A, Case B}
+          \end{axis}
+        \end{tikzpicture}
+        \caption{Conversion versus time for two cases}
+        \par\vspace{0.2em}{\footnotesize \textit{Note:} simulated data, $T = 350$\,K, $C_{A0} = 1$\,mol\,L$^{-1}$.}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- Table ----------------------------------------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Table}
+  % table captions go ABOVE the table
+  \begin{table}
+    \centering
+    \caption{Kinetic parameters and final conversion}
+    \begin{tabular}{lccc}
+      \toprule
+      Case & $k$ [min$^{-1}$] & $E_a$ [kJ\,mol$^{-1}$] & $X_{\text{final}}$ [--] \\
+      \midrule
+      A & 0.080 & 45 & 0.98 \\
+      B & 0.050 & 52 & 0.95 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ---- TikZ diagram -----------------------------------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Process Scheme (TikZ)}
+  \begin{center}
+  \begin{tikzpicture}[
+      unit/.style={draw=PolimiNavy, fill=PolimiNavy!8, rounded corners=3bp,
+                   minimum width=150bp, minimum height=60bp, align=center,
+                   font=\polimisize{20}{24}},
+      flow/.style={-{Stealth[length=8bp]}, thick, PolimiNavy}]
+    \node[unit] (feed) {Feed};
+    \node[unit, right=90bp of feed] (reactor) {Reactor};
+    \node[unit, right=90bp of reactor] (sep) {Separator};
+    \node[unit, right=90bp of sep] (prod) {Product};
+    \draw[flow] (feed) -- node[above, font=\polimisize{16}{19}] {$F_0$} (reactor);
+    \draw[flow] (reactor) -- node[above, font=\polimisize{16}{19}] {$F_1$} (sep);
+    \draw[flow] (sep) -- node[above, font=\polimisize{16}{19}] {$F_2$} (prod);
+    \draw[flow] (sep.south) |- ++(0,-42bp) -| node[below left, pos=0.25, font=\polimisize{16}{19}] {recycle}
+                (reactor.south);
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% =====================================================================
+\section{Formulas}
+% =====================================================================
+
+% ---- Formulas in a block, with numbered equations ------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Governing Equations}
+  \begin{block}{Mass balance}
+    \[
+      \frac{\partial C_A}{\partial t} = -\,k\,C_A
+    \]
+  \end{block}
+  \vspace{0.5em}
+  \begin{equation}
+    k = A\, e^{-E_a/(R\,T)}
+    \label{eq:arrhenius}
+  \end{equation}
+  Equation~\eqref{eq:arrhenius} gives the temperature dependence of the rate constant.
+\end{frame}
+
+% ---- Derivation step by step (overlays) -----------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Derivation}
+  \onslide<1->{
+    Start from the mass balance:
+    \[ \frac{dC_A}{dt} = -k\,C_A \]
+  }
+  \onslide<2->{
+    Separate the variables and integrate from $C_{A0}$ to $C_A$:
+    \[ \int_{C_{A0}}^{C_A} \frac{dC_A}{C_A} = -k \int_0^t dt \]
+  }
+  \onslide<3->{
+    \begin{block}{Result}
+      \[ C_A(t) = C_{A0}\, e^{-k t} \qquad \Longleftrightarrow \qquad X(t) = 1 - e^{-k t} \]
+    \end{block}
+  }
+\end{frame}
+
+% ---- Numbered list of equations with a condition ----------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Assumptions and Equations}
+  \begin{enumerate}
+    \item Steady state, so that $\partial C/\partial t = 0$
+    \item Ideal plug flow with velocity $v$
+    \item No reaction in the blood, $R_A = 0$
+  \end{enumerate}
+  \begin{align}
+    v\,\frac{\partial C}{\partial z} &= D\,\frac{\partial^2 C}{\partial z^2} \label{eq:conv}\\
+    Pe &= \frac{v L}{D} \label{eq:peclet}
+  \end{align}
+  Equations~\eqref{eq:conv} and \eqref{eq:peclet} describe the transport.
+\end{frame}
+
+% =====================================================================
+\section{Animations}
+% =====================================================================
+
+% ---- Items that appear, fade and disappear ----------------------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Appear and Disappear}
+  \begin{itemize}
+    \item<1-> \textbf{Appears on slide 1:} this item is always visible from here on
+    \item<2-> \textbf{Appears on slide 2:} shown from slide 2 onwards
+    \item<3-> \textbf{Fades in on slide 3:} \uncover<4->{now it is shown normally} \uncover<-3>{and before that it is faded}
+  \end{itemize}
+  \vspace{1em}
+  \only<5>{\textbf{Shown only on slide 5} (replaces the next line)}
+  \only<6>{\textbf{Shown only on slide 6}}
+  \vspace{0.5em}
+  \alt<7->{\textit{Alternative text shown from slide 7}}{\textit{Alternative text before slide 7}}
+\end{frame}
+
+% ---- Two-column with overlay (one column appears later) ---------------------
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{Two Columns with Overlays}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Problem}
+      \begin{itemize}
+        \item<1-> Diffusion limits supply
+        \item<2-> Consumption depends on $C$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \onslide<3->{
+        \textbf{Solution}
+        \begin{itemize}
+          \item Model the capillary as a cylinder
+          \item Solve the balance analytically
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{References}
+% =====================================================================
+
+\begin{frame}
+  \polimilayout{content}
+  \frametitle{\TitleRefs}
+  \begin{itemize}
+    \item[{[1]}] Author, A. (Year). \emph{Title of the work}. Publisher or Journal.
+    \item[{[2]}] Author, B. (Year). \emph{Title of the work}. Publisher or Journal.
+    \item[{[3]}] Author, C. (Year). \emph{Title of the work}. Publisher or Journal.
+  \end{itemize}
+\end{frame}
+
+% ---- Closing slide -----------------------------------------------------------
+\begin{frame}
+  \polimilayout{thanks}
+  \polimithanks{\TitleThanks}
+  \polimiquote{\QuoteThanks}
+\end{frame}
+
+\end{document}
