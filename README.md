@@ -1,6 +1,6 @@
 # Polimi-Beamer
 
-![Preview of the template](docs/preview.png)
+![Preview of the template](docs/preview1.png)
 
 A Beamer theme and ready-to-use template for presentations in the style of the
 Politecnico di Milano 1863 PowerPoint template (navy header, footer bar,
